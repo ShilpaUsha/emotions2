@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Contact - Emotion Music Recommender</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; background: #f9f9f9; margin:0; }
+        nav { background:#fff; padding:15px 20px; box-shadow:0 1px 3px rgba(0,0,0,0.08); margin-bottom:20px; }
+        nav a { margin-right:20px; text-decoration:none; color:#333; font-weight:500; }
+        nav a:hover { color:#666; }
+        .card { max-width: 600px; margin: 40px auto; background:#fff; padding:30px; border-radius:10px; box-shadow:0 2px 8px rgba(0,0,0,0.1); }
+        input, textarea { width: 90%; padding:12px; margin:10px 0; border: 1px solid #ddd; border-radius:6px; font-family:Arial, sans-serif; }
+        button { padding: 12px 24px; background:#667eea; color:white; border:none; border-radius:6px; cursor:pointer; font-weight:600; transition:0.3s; }
+        button:hover { background:#764ba2; transform:scale(1.05); }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <a href="/albums">Albums</a>
+        <a href="/contact">Contact</a>
+    </nav>
+    <div class="card">
+        <h1>💬 Contact Us</h1>
+        {% if message_sent %}
+            <p style="color:#4caf50; font-weight:600;">✓ Thanks{% if name %}, {{ name }}{% endif %}! Your message was received.</p>
+            <p style="margin-top:20px;"><a href="/" style="color:#667eea; text-decoration:none; font-weight:600;">Back to Home</a></p>
+        {% else %}
+            <form method="POST">
+                <input type="text" name="name" placeholder="Your name" required><br>
+                <input type="email" name="email" placeholder="Your email" required><br>
+                <textarea name="message" placeholder="Your message" rows="5" required></textarea><br>
+                <button type="submit">Send Message</button>
+            </form>
+        {% endif %}
+    </div>
+</body>
+</html>

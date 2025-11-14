@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Albums - Emotion Music Recommender</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f9f9f9; margin: 0; }
+        nav { background:#fff; padding:10px 20px; box-shadow:0 1px 3px rgba(0,0,0,0.08); }
+        nav a { margin-right:20px; text-decoration:none; color:#333; font-weight:500; }
+        nav a:hover { color:#666; }
+        .container { max-width: 1000px; margin: 30px auto; padding: 0 20px; }
+        h1 { text-align: center; color: #333; margin-bottom: 30px; }
+        .albums-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+        .album-card { background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.1); transition: transform 0.3s; }
+        .album-card:hover { transform: translateY(-5px); box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+        .album-header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 20px; }
+        .album-title { font-size: 20px; font-weight: bold; margin: 0; }
+        .song-count { font-size: 14px; margin: 5px 0 0 0; opacity: 0.9; }
+        .album-body { padding: 15px; }
+        .song-list { list-style: none; padding: 0; margin: 0; }
+        .song-item { padding: 8px 0; border-bottom: 1px solid #eee; font-size: 14px; }
+        .song-item:last-child { border-bottom: none; }
+        .song-title { font-weight: 500; color: #333; }
+        .song-emotion { font-size: 12px; color: #999; margin-top: 3px; }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <a href="/albums">Albums</a>
+        <a href="/contact">Contact</a>
+    </nav>
+
+    <div class="container">
+        <h1>🎵 Albums</h1>
+        <div class="albums-grid">
+            {% for album in albums %}
+            <div class="album-card">
+                <div class="album-header">
+                    <p class="album-title">{{ album.artist }}</p>
+                    <p class="song-count">{{ album.song_count }} song{{ 's' if album.song_count != 1 else '' }}</p>
+                </div>
+                <div class="album-body">
+                    <ul class="song-list">
+                        {% for song in album.songs %}
+                        <li class="song-item">
+                            <div class="song-title">{{ song.title }}</div>
+                            <div class="song-emotion">{{ song.emotions }}</div>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>
